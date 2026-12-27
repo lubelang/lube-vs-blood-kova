@@ -1,0 +1,6 @@
+// Hash map with 500,000 string keys: inserting, then looking up.
+mut m = {}
+for i in 0..500000 { m["k{i}"] = i }
+mut total = 0
+for i in 0..500000 { total += m["k{i}"] }
+print(len(m), total)

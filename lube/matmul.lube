@@ -1,0 +1,41 @@
+// Dense f64 matrix multiplication (250x250, i-k-j order).
+fn matmul(n: Number): Number {
+  imut nn = n * n
+  mut a = [0.0] * nn
+  mut b = [0.0] * nn
+  mut c = [0.0] * nn
+  mut i = 0
+  while i < n {
+    mut j = 0
+    while j < n {
+      a[i * n + j] = ((i * 7 + j * 13) % 97) * 0.01
+      b[i * n + j] = ((i * 11 + j * 5) % 89) * 0.01
+      j += 1
+    }
+    i += 1
+  }
+  i = 0
+  while i < n {
+    imut row = i * n
+    mut k = 0
+    while k < n {
+      imut aik = a[row + k]
+      imut krow = k * n
+      mut j = 0
+      while j < n {
+        c[row + j] += aik * b[krow + j]
+        j += 1
+      }
+      k += 1
+    }
+    i += 1
+  }
+  mut sum = 0.0
+  i = 0
+  while i < nn {
+    sum += c[i]
+    i += 1
+  }
+  return sum
+}
+print(fixed(matmul(250), 6))

@@ -1,0 +1,2 @@
+// Startup: print one line and exit.
+print("hello")

@@ -1,0 +1,11 @@
+// Tight integer calculation loop.
+fn run(n: Number): Number {
+  mut total = 0
+  mut i = 0
+  while i < n {
+    total += i % 7
+    i += 1
+  }
+  return total
+}
+print(run(30000000))
